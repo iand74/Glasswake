@@ -29,7 +29,7 @@
       if (!window.claude || !window.claude.use) return;
       const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
       if (!db || !user) return; const id = await user.id(); if (!id) return;
-      const ref = db.doc('data/users/' + id + '/saves/main'), snap = await ref.get();
+      const ref = db.doc('data/users/' + id + '/save'), snap = await ref.get();
       if (snap.metadata && snap.metadata.fromCache && !snap.exists) return;
       const there = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null;
       if (there && there.runs > save.runs && (state === 'menu' || state === 'boot')) { adopt(there); try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* fine */ } GFX.setCraft(craftDef()); refreshMenu(); }
